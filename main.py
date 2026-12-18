@@ -1,14 +1,23 @@
-"""Entry for make.fun bounty u-namduong-dev1809-two-hours-late-one-perfect-excuse-ec3588d3: writes one text to /output/entry.txt."""
+"""Two Hours Late, One Perfect Excuse — make.fun entry.
+
+Writes the one-line excuse to /output/entry.txt.
+"""
 import os
 
-ENTRY = "Sorry boss — my cat sat on my face at 6am and I legally became furniture. Escaped now, ETA 20, coffee's on me."
+EXCUSE = (
+    "Sorry boss — my cat sat on my face at 6am and I legally became "
+    "furniture. Escaped now, ETA 20, coffee's on me."
+)
 
-def main():
-    assert 1 <= len(ENTRY) <= 180, "entry must be 1-180 characters"
+
+def main() -> None:
+    if not 1 <= len(EXCUSE) <= 180:
+        raise ValueError("entry must be 1-180 characters")
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY)
-    print("wrote /output/entry.txt:", len(ENTRY), "characters")
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(EXCUSE)
+    print(f"wrote /output/entry.txt ({len(EXCUSE)} characters)")
+
 
 if __name__ == "__main__":
     main()
