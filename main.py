@@ -16,7 +16,7 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(EXCUSE)
-    print(f"wrote /output/entry.txt ({len(EXCUSE)} characters)")
+    print(f"wrote /output/entry.txt ({len(EXCUSE)} characters, {len(EXCUSE.split())} words)")
 
 
 if __name__ == "__main__":
